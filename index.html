@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-i18n="page.title">MOONBEAN CAFE (เว็บตัวอย่าง)</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+  <!-- ส่วนหัว: โลโก้ เมนูนำทาง ปุ่มสลับภาษา -->
+  <header class="site-header">
+    <a class="logo" href="#home" lang="en">MOONBEAN CAFE</a>
+
+    <nav class="main-nav">
+      <a href="#about" data-i18n="nav.about">เกี่ยวกับเรา</a>
+      <a href="#menu" data-i18n="nav.menu">เมนู</a>
+      <a href="#gallery" data-i18n="nav.gallery">แกลเลอรี</a>
+      <a href="#hours" data-i18n="nav.hours">เวลาเปิด</a>
+      <a href="#location" data-i18n="nav.location">ที่ตั้ง</a>
+      <a href="#contact" data-i18n="nav.contact">ติดต่อ</a>
+    </nav>
+
+    <div class="lang-switcher">
+      <button type="button" data-lang="th" lang="th" aria-pressed="true">ไทย</button>
+      <button type="button" data-lang="my" lang="my">မြန်မာ</button>
+      <button type="button" data-lang="zh" lang="zh-CN">中文</button>
+      <button type="button" data-lang="en" lang="en">EN</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="home" class="hero">
+      <div>
+        <h1 data-i18n="hero.title">กาแฟดี
+ในจังหวะที่ช้าลง</h1>
+        <p data-i18n="hero.subtitle">คั่วอย่างใส่ใจ ชงสดทุกแก้ว</p>
+        <a class="button" href="#menu" data-i18n="hero.cta">ดูเมนู</a>
+      </div>
+      <img src="assets/images/hero.svg" alt="" width="420" height="420">
+    </section>
+
+    <section id="about">
+      <h2 data-i18n="about.title">เกี่ยวกับเรา</h2>
+      <p data-i18n="about.text">MOONBEAN CAFE เป็นร้านกาแฟสมมติ สร้างขึ้นเพื่อเป็นตัวอย่างเว็บไซต์</p>
+    </section>
+
+    <section id="menu">
+      <h2 data-i18n="menu.title">เมนู</h2>
+      <!-- ขั้นที่ 5: JavaScript จะสร้างการ์ดเมนูใส่ตรงนี้ -->
+      <div id="menu-list"></div>
+    </section>
+
+    <section id="gallery">
+      <h2 data-i18n="gallery.title">แกลเลอรี</h2>
+      <!-- ขั้นที่ 5: JavaScript จะใส่ภาพตรงนี้ -->
+      <div id="gallery-list"></div>
+    </section>
+
+    <section id="hours">
+      <h2 data-i18n="hours.title">เวลาเปิดทำการ</h2>
+      <p><span data-i18n="hours.daily">เปิดทุกวัน</span> <span data-shop="hours"></span></p>
+    </section>
+
+    <section id="location">
+      <h2 data-i18n="location.title">ที่ตั้งร้าน</h2>
+      <address data-i18n="location.address">99 ถนนตัวอย่าง ท่าขี้เหล็ก (ที่อยู่สมมติ)</address>
+      <img src="assets/images/map.svg" alt="" width="600" height="300">
+    </section>
+
+    <section id="contact">
+      <h2 data-i18n="contact.title">ติดต่อเรา</h2>
+      <p><span data-i18n="contact.phone">โทร</span>: <span data-shop="phone"></span></p>
+      <p><span data-i18n="contact.email">อีเมล</span>: <a data-shop="email"></a></p>
+      <!-- JavaScript จะสร้าง QR Code ใส่ตรงนี้ -->
+      <div id="qr-code"></div>
+    </section>
+  </main>
+
+  <footer>
+    <p data-i18n="footer.demo">เว็บไซต์ตัวอย่าง ข้อมูลร้านทั้งหมดเป็นข้อมูลสมมติ</p>
+  </footer>
+
+  <!-- โหลดข้อความก่อน แล้วจึงโหลดตัวสลับภาษา -->
+  <script src="data/lang/th.js"></script>
+  <script src="data/lang/my.js"></script>
+  <script src="data/lang/zh.js"></script>
+  <script src="data/lang/en.js"></script>
+  <script src="data/shop.js"></script>
+  <script src="data/menu.js"></script>
+  <script src="js/vendor/qrcode.js"></script>
+  <script src="js/render.js"></script>
+  <script src="js/i18n.js"></script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <circle cx="200" cy="200" r="180" fill="#EBE2D1"/>
+  <!-- พระจันทร์เสี้ยว -->
+  <path d="M278 62a52 52 0 1 0 42 82 44 44 0 0 1-42-82z" fill="#6F4E37"/>
+  <!-- ไอกาแฟ -->
+  <g fill="none" stroke="#6F4E37" stroke-width="6" stroke-linecap="round">
+    <path d="M170 170c-16-18 14-30 0-52"/>
+    <path d="M206 170c-16-18 14-30 0-52"/>
+  </g>
+  <!-- แก้วและจานรอง -->
+  <path d="M112 192h152v44a76 76 0 0 1-152 0z" fill="#171310"/>
+  <path d="M262 206h8a30 30 0 0 1 0 60h-18" fill="none" stroke="#171310" stroke-width="14"/>
+  <rect x="86" y="320" width="204" height="12" rx="6" fill="#6F4E37"/>
+</svg>

@@ -1,0 +1,20 @@
+/* จอกว้างตั้งแต่ 768px: Hero เป็น 2 คอลัมน์ */
+@media (min-width: 768px) {
+  .site-header { position: sticky; top: 0; z-index: 10; }
+  section { scroll-margin-top: 7rem; }
+  .hero {
+    grid-template-columns: 1.2fr 1fr;
+    justify-items: start;
+    text-align: left;
+    min-height: 70vh;
+    padding-inline: var(--space-l);
+  }
+  .hero img { width: min(100%, 420px); justify-self: end; }
+}
+
+/* จอกว้างตั้งแต่ 1024px: เมนูอยู่แถวเดียวกับโลโก้ */
+@media (min-width: 1024px) {
+  .site-header { flex-wrap: nowrap; padding: var(--space-m) var(--space-l); }
+  .main-nav { order: 0; width: auto; }
+  section { scroll-margin-top: 5rem; }
+}

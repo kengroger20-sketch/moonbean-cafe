@@ -1,0 +1,58 @@
+/* ปุ่มสลับภาษา */
+.lang-switcher button { font-size: 0.8rem; padding: 0.15rem 0.55rem; }
+
+/* ภาษาที่เลือกอยู่ (JavaScript จะย้ายค่า aria-pressed ในขั้นที่ 4) */
+.lang-switcher button[aria-pressed="true"] {
+  background: var(--black);
+  border-color: var(--black);
+  color: var(--cream);
+}
+
+/* ให้ปุ่มทุกภาษาสูงเท่ากัน */
+.lang-switcher button { height: 2rem; line-height: 1; }
+
+/* อักษรพม่ามีส่วนบนและล่างสูง จึงจัดกึ่งกลางแยกต่างหาก */
+.lang-switcher button:lang(my) { line-height: 1.8; padding-block: 0; }
+
+/* การ์ดเมนู: จำนวนคอลัมน์ปรับตามความกว้างเอง */
+#menu-list, #gallery-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+  gap: var(--space-m);
+  margin-top: var(--space-l);
+}
+
+.menu-card {
+  text-align: left;
+  padding: var(--space-m) 1.25rem;
+  border: 1px solid var(--cream-dark);
+  border-radius: 1rem;
+  background: #FCF9F3;
+}
+
+.menu-card h3 { margin: 0 0 var(--space-s); color: var(--brown); }
+.menu-card ul { list-style: none; margin: 0; padding: 0; }
+
+.menu-card li {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-m);
+  padding: var(--space-s) 0;
+  border-top: 1px solid var(--cream-dark);
+}
+
+.price { font-weight: 600; white-space: nowrap; }
+
+#gallery-list figure { margin: 0; }
+#gallery-list img { width: 100%; height: auto; border-radius: 1rem; }
+#gallery-list figcaption { margin-top: var(--space-s); font-size: 0.9rem; }
+
+/* QR Code */
+#qr-code { margin-top: var(--space-l); }
+#qr-code img {
+  width: 200px;
+  height: auto;
+  margin: 0 auto var(--space-s);
+  image-rendering: pixelated;   /* ให้ขอบจุดคมชัด */
+}

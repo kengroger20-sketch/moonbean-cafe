@@ -1,0 +1,85 @@
+/* ---------- ส่วนหัว (เริ่มจากจอมือถือก่อน) ---------- */
+.site-header {
+  position: static;       /* มือถือ: ไม่ติดจอ จะได้ไม่บังเนื้อหา */
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-s);
+  padding: var(--space-s) var(--space-m);
+  background: var(--cream);
+  border-bottom: 1px solid var(--cream-dark);
+}
+
+.logo {
+  font-size: 1.25rem;
+  letter-spacing: 0.08em;
+  color: var(--black);
+  text-decoration: none;
+}
+
+.main-nav {
+  order: 3;               /* ย้ายลงไปแถวล่างบนมือถือ */
+  width: 100%;
+  display: flex;
+  column-gap: 0.75rem;
+  flex-wrap: wrap;        /* ถ้าข้อความยาว ให้ขึ้นแถวใหม่ */
+  white-space: nowrap;
+}
+
+.main-nav a { text-decoration: none; font-size: 0.95rem; padding: 0.25rem 0; }
+
+.lang-switcher { display: flex; gap: 0.25rem; }
+
+/* ---------- Hero ---------- */
+.hero {
+  display: grid;
+  gap: var(--space-l);
+  align-items: center;
+  justify-items: center;
+  text-align: center;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: var(--space-xl) var(--space-m);
+}
+
+.hero img { width: min(100%, 320px); }
+
+/* กันส่วนหัวบังหัวข้อเวลากดลิงก์ */
+section { scroll-margin-top: 1rem; }
+
+/* pre-line: ขึ้นบรรทัดใหม่ตามที่พิมพ์ไว้ในข้อความ */
+h1 { text-wrap: balance; white-space: pre-line; }
+
+/* ---------- ส่วนเนื้อหา ---------- */
+main > section:not(.hero) {
+  /* เนื้อหากว้างไม่เกิน 900px แต่สีพื้นเต็มจอ */
+  padding: var(--space-xl) max(var(--space-m), (100% - 900px) / 2);
+  text-align: center;
+}
+
+main > section:not(.hero) h2 { margin: 0 0 var(--space-m); }
+
+/* สลับสีพื้นให้แยกส่วนชัด */
+#about, #gallery, #location { background: var(--cream-dark); }
+
+#about p { max-width: 36rem; margin-inline: auto; }
+
+#location img {
+  width: 100%;
+  height: auto;
+  margin-top: var(--space-l);
+  border-radius: 1rem;
+  border: 1px solid var(--brown);
+}
+
+#contact a { overflow-wrap: anywhere; }
+
+/* ---------- Footer ---------- */
+footer {
+  padding: var(--space-l) var(--space-m);
+  background: var(--black);
+  color: var(--cream);
+  text-align: center;
+  font-size: 0.9rem;
+}
