@@ -41,6 +41,7 @@ window.LANGS.th = {
   "contact.phone": "โทร", "contact.email": "อีเมล", "contact.address": "ที่อยู่", "contact.social": "ช่องทางอื่น",
   "contact.order": "ข้อความสั่งซื้อ", "contact.order.sub": "คัดลอกข้อความนี้ไปส่งให้ร้านได้เลย",
   "contact.order.copy": "คัดลอกข้อความ", "contact.order.copied": "คัดลอกแล้ว",
+  "copy.failed": "คัดลอกอัตโนมัติไม่สำเร็จ กรุณาเลือกข้อความแล้วคัดลอกเอง",
   "contact.order.empty": "ยังไม่ได้เลือกเมนู เลือกเมนูที่ต้องการจากหน้าเมนูก่อน",
   "contact.qr": "สแกนเพื่อเปิดเว็บไซต์", "contact.qr.save": "บันทึกภาพ QR", "contact.qr.pending": "QR Code จะแสดงเมื่อนำเว็บขึ้นออนไลน์แล้ว",
   "footer.explore": "สำรวจ", "footer.visit": "แวะมาหาเรา", "footer.rights": "ข้อมูลตัวอย่าง ไม่ใช่ร้านจริง",

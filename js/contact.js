@@ -14,7 +14,9 @@
   if (m) { box.value = orderText(m, selFromString(m, p.get("o"))); copy.disabled = false; }
   else { box.value = ""; box.placeholder = t("contact.order.empty"); copy.disabled = true; }
   copy.addEventListener("click", function () {
-    copyText(box.value).then(function () { copy.textContent = t("contact.order.copied"); setTimeout(function () { copy.textContent = t("contact.order.copy"); }, 2000); }, function () { box.select(); });
+    var msg = $("order-copy-msg");
+    copyText(box.value).then(function () { msg.hidden = true; copy.textContent = t("contact.order.copied"); setTimeout(function () { copy.textContent = t("contact.order.copy"); }, 2000); },
+      function () { msg.textContent = t("copy.failed"); msg.hidden = false; box.focus(); box.select(); });
   });
 
   // QR Code ชี้ไปหน้าแรกของเว็บ

@@ -28,13 +28,14 @@
   root.innerHTML =
     '<nav class="crumbs" aria-label="breadcrumb"><a href="menu.html">← ' + esc(t("detail.back")) + '</a></nav>' +
     '<article class="detail"><div class="detail__media"><div class="media media--4x5">' + img("menu/" + m.id, name, { w: 1200, h: 1500, eager: true }) + badgesHTML(m) + sampleTag("menu/" + m.id) + "</div></div>" +
-    '<div class="detail__body"><a class="card__cat detail__cat" href="menu.html?cat=' + m.category + '" lang="en">' + esc(c.en) + " · " + esc(L(c.name)) + "</a>" +
+    '<div class="detail__body"><a class="card__cat detail__cat" href="menu.html?cat=' + m.category + '">' + '<span lang="en">' + esc(c.en) + "</span> · " + esc(L(c.name)) + "</a>" +
     "<h1>" + esc(name) + '</h1><p class="detail__price">' + money(m.price) + '<span class="detail__from" id="from"></span></p>' +
     '<p class="detail__desc">' + esc(L(m.description)) + "</p>" +
     '<form class="detail__opts" id="opts" onsubmit="return false">' + optHTML + "</form>" +
     '<div class="detail__total"><span>' + esc(t("order.total")) + '</span><output id="total" aria-live="polite"></output></div>' +
     '<div class="detail__cta"><button class="btn btn--block" type="button" id="copy">' + esc(t("detail.share")) + '</button><a class="btn btn--ghost btn--block" id="go" href="contact.html">' + esc(t("detail.go.contact")) + "</a></div>" +
     '<p class="sr-only" role="status" id="copied"></p>' +
+    '<div class="copy-fallback" id="copy-fallback" hidden><p class="copy-fallback__msg" role="alert" id="copy-fail-msg"></p><label class="sr-only" for="copy-fallback-text">' + esc(t("contact.order")) + '</label><textarea id="copy-fallback-text" rows="5" readonly></textarea></div>' +
     '<div class="detail__info"><h2>' + esc(t("detail.ingredients")) + "</h2><ul class=\"tags\">" + ing.map(function (i) { return "<li>" + esc(i) + "</li>"; }).join("") + "</ul>" + cont +
     '<p class="detail__note">' + esc(t("detail.note")) + "</p></div></div></article>";
 
@@ -48,7 +49,16 @@
   }
   form.addEventListener("change", update); update();
   copyBtn.addEventListener("click", function () {
-    copyText(orderText(m, sel)).then(function () { copyBtn.textContent = t("contact.order.copied"); copied.textContent = t("contact.order.copied"); setTimeout(function () { copyBtn.textContent = t("detail.share"); }, 2000); }, function () {});
+    var text = orderText(m, sel), fb = document.getElementById("copy-fallback");
+    copyText(text).then(function () {
+      fb.hidden = true;
+      copyBtn.textContent = t("contact.order.copied"); copied.textContent = t("contact.order.copied"); setTimeout(function () { copyBtn.textContent = t("detail.share"); }, 2000);
+    }, function () {
+      // คัดลอกไม่สำเร็จ: แจ้งผู้ใช้ และแสดงข้อความให้เลือกคัดลอกเอง
+      var ta = document.getElementById("copy-fallback-text");
+      ta.value = text; document.getElementById("copy-fail-msg").textContent = t("copy.failed"); fb.hidden = false;
+      ta.focus(); ta.select();
+    });
   });
 
   var rel = MENU.filter(function (x) { return x.category === m.category && x.id !== m.id; }).slice(0, 4);

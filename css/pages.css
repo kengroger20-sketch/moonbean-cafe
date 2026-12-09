@@ -57,7 +57,7 @@ main:focus { outline: none; }
 .two-col .btn { margin-top: 1rem; }
 
 /* ---------- หน้าเมนู ---------- */
-.menu-tools { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--cream) 94%, transparent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-block: 1px solid var(--line); padding-block: 0.75rem; }
+.menu-tools { position: sticky; top: calc(var(--header-h) + 1px); z-index: 20; background: color-mix(in srgb, var(--cream) 94%, transparent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-block: 1px solid var(--line); padding-block: 0.75rem; }
 .menu-tools .container { display: grid; gap: 0.7rem; }
 @media (min-width: 900px) { .menu-tools { position: static; background: transparent; border: 0; backdrop-filter: none; padding-block: 0 1.5rem; } .menu-tools .container { gap: 1.1rem; } }
 .menu-meta { font-size: 0.85rem; color: color-mix(in srgb, var(--espresso) 62%, transparent); }
@@ -85,6 +85,9 @@ main:focus { outline: none; }
 .detail__total { display: flex; justify-content: space-between; align-items: center; font-weight: 600; }
 .detail__total .price { font-size: 2rem; }
 .detail__cta { display: grid; gap: 0.7rem; }
+.copy-fallback { display: grid; gap: 0.5rem; }
+.copy-fallback[hidden], .copy-fallback__msg[hidden] { display: none; }
+.copy-fallback__msg { margin: 0.5rem 0 0; color: #8A3B2B; font-weight: 600; font-size: 0.95rem; }
 .detail__info { display: grid; gap: 0.7rem; padding-top: 0.5rem; }
 .detail__info h2 { font-size: 1.2rem; }
 .tags { list-style: none; display: flex; flex-wrap: wrap; gap: 0.5rem; }

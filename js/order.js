@@ -19,12 +19,17 @@
     var opts = (m.options || []).map(function (g) { var c = g.choices.filter(function (x) { return x.id === sel[g.id]; })[0]; return c ? L(c.label) : ""; }).filter(Boolean);
     return t("order.hello") + "\n• " + L(m.name) + (opts.length ? " (" + opts.join(", ") + ")" : "") + "\n" + t("order.total") + " " + moneyText(priceOf(m, sel)) + "\n" + t("order.thanks");
   };
-  window.copyText = function (text) {
-    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text);
+  // คัดลอกด้วย Clipboard API ก่อน ถ้าไม่มีหรือถูกปฏิเสธ จึงลองวิธีเดิม (execCommand)
+  function legacyCopy(text) {
     return new Promise(function (res, rej) {
-      var a = document.createElement("textarea"); a.value = text; a.setAttribute("readonly", ""); a.style.cssText = "position:fixed;opacity:0";
-      document.body.appendChild(a); a.select();
-      try { document.execCommand("copy") ? res() : rej(); } catch (e) { rej(e); } a.remove();
+      var a = document.createElement("textarea"), ok = false; a.value = text; a.setAttribute("readonly", ""); a.style.cssText = "position:fixed;top:0;left:0;opacity:0";
+      document.body.appendChild(a); a.select(); a.setSelectionRange(0, text.length);
+      try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+      a.remove(); ok ? res() : rej(new Error("copy failed"));
     });
+  }
+  window.copyText = function (text) {
+    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text).catch(function () { return legacyCopy(text); });
+    return legacyCopy(text);
   };
 })();

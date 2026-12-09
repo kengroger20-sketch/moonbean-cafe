@@ -84,7 +84,7 @@
     var c = catOf(m.category), name = L(m.name);
     return '<a class="card" href="item.html?id=' + encodeURIComponent(m.id) + '" aria-label="' + esc(name + " " + moneyText(m.price)) + '">' +
       '<div class="media media--4x5">' + img("menu/" + m.id, name, { w: 800, h: 1000 }) + badgesHTML(m) + "</div>" +
-      '<div class="card__body"><span class="card__cat">' + esc(c ? c.en : "") + '</span><h3 class="card__name">' + esc(name) + "</h3>" +
+      '<div class="card__body"><span class="card__cat" lang="en">' + esc(c ? c.en : "") + '</span><h3 class="card__name">' + esc(name) + "</h3>" +
       '<p class="card__desc">' + esc(L(m.description)) + "</p>" +
       '<div class="card__foot">' + money(m.price) + '<span class="card__go" aria-hidden="true">' + esc(t("detail.about")) + " →</span></div></div></a>";
   };
