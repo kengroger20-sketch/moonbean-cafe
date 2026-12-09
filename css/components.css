@@ -1,58 +1,111 @@
-/* ปุ่มสลับภาษา */
-.lang-switcher button { font-size: 0.8rem; padding: 0.15rem 0.55rem; }
+/* ชิ้นส่วนที่ใช้ซ้ำ: ปุ่ม ป้าย การ์ด รูปภาพ ฟอร์ม กล่องภาพขยาย */
 
-/* ภาษาที่เลือกอยู่ (JavaScript จะย้ายค่า aria-pressed ในขั้นที่ 4) */
-.lang-switcher button[aria-pressed="true"] {
-  background: var(--black);
-  border-color: var(--black);
-  color: var(--cream);
+/* ---------- ปุ่ม ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+  min-height: 50px; padding: 0.6rem 1.6rem; border-radius: 999px;
+  border: 1.5px solid var(--coffee); background: var(--coffee); color: var(--cream);
+  font-weight: 600; text-decoration: none; line-height: 1.2; text-align: center;
+  transition: background 0.2s, color 0.2s, transform 0.2s, box-shadow 0.2s;
+}
+.btn:hover { background: var(--espresso); border-color: var(--espresso); transform: translateY(-1px); box-shadow: var(--shadow-s); }
+.btn:active { transform: translateY(0); }
+.btn--ghost { background: transparent; color: var(--coffee); }
+.btn--ghost:hover { background: var(--coffee); color: var(--cream); border-color: var(--coffee); }
+.btn--light { background: var(--cream); color: var(--espresso); border-color: var(--cream); }
+.btn--light:hover { background: var(--oat); border-color: var(--oat); color: var(--espresso); }
+.btn--block { width: 100%; }
+.btn--small { min-height: 44px; padding-inline: 1.2rem; font-size: 0.95rem; }
+
+/* ---------- รูปภาพ (ภาพจริงหรือ Placeholder) ---------- */
+.media { position: relative; overflow: hidden; background: var(--tint); border-radius: var(--radius-m); }
+.media img { width: 100%; height: 100%; object-fit: cover; }
+.media--4x5 { aspect-ratio: 4 / 5; }
+.media--1x1 { aspect-ratio: 1 / 1; }
+.media--4x3 { aspect-ratio: 4 / 3; }
+.media--free img { height: auto; }
+.media__tag {
+  position: absolute; left: 0.6rem; bottom: 0.6rem; max-width: calc(100% - 1.2rem);
+  background: rgba(51, 39, 31, 0.78); color: var(--cream); font-size: 0.72rem; line-height: 1.3;
+  padding: 0.22rem 0.6rem; border-radius: 999px; pointer-events: none;
 }
 
-/* ให้ปุ่มทุกภาษาสูงเท่ากัน */
-.lang-switcher button { height: 2rem; line-height: 1; }
+/* ---------- ป้ายกำกับ ---------- */
+.badges { position: absolute; left: 0.6rem; top: 0.6rem; display: flex; flex-wrap: wrap; gap: 0.35rem; z-index: 1; }
+.badge { display: inline-flex; align-items: center; font-size: 0.75rem; font-weight: 600; line-height: 1; padding: 0.38rem 0.7rem; border-radius: 999px; background: var(--cream); color: var(--coffee); box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12); }
+.badge--bestseller { background: #E9B25E; color: var(--espresso); }
+.badge--signature { background: var(--sage-ink); color: var(--white); }
+.badge--recommended { background: var(--coffee); color: var(--cream); }
+.badge--new { background: var(--oat); color: var(--espresso); }
 
-/* อักษรพม่ามีส่วนบนและล่างสูง จึงจัดกึ่งกลางแยกต่างหาก */
-.lang-switcher button:lang(my) { line-height: 1.8; padding-block: 0; }
+/* ---------- ราคา ---------- */
+.price { font-family: var(--font-display); font-weight: 600; font-size: 1.45rem; line-height: 1; color: var(--coffee); white-space: nowrap; font-variant-numeric: lining-nums; }
+.price__cur { font-family: var(--font-body); font-weight: 500; font-size: 0.72em; margin-right: 0.12em; }
+.section--dark .price { color: var(--oat); }
 
-/* การ์ดเมนู: จำนวนคอลัมน์ปรับตามความกว้างเอง */
-#menu-list, #gallery-list {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
-  gap: var(--space-m);
-  margin-top: var(--space-l);
+/* ---------- การ์ดเมนู ---------- */
+.card { display: flex; flex-direction: column; height: 100%; text-decoration: none; background: var(--paper); border-radius: var(--radius-m); box-shadow: var(--shadow-s); overflow: hidden; transition: transform 0.25s, box-shadow 0.25s; }
+.card:hover { transform: translateY(-3px); box-shadow: var(--shadow-m); }
+.card .media { border-radius: 0; }
+.card .media img { transition: transform 0.5s; }
+.card:hover .media img { transform: scale(1.04); }
+.card__body { display: flex; flex-direction: column; gap: 0.3rem; padding: 0.85rem 0.9rem 1rem; flex: 1; }
+.card__cat { font-family: var(--font-display); font-style: italic; font-weight: 500; font-size: 0.95rem; line-height: 1.2; color: var(--sage-ink); }
+.card__name { font-size: 1.02rem; line-height: 1.35; color: var(--espresso); }
+.card__desc { font-size: 0.86rem; line-height: 1.55; color: color-mix(in srgb, var(--espresso) 70%, transparent); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.card__foot { margin-top: auto; padding-top: 0.55rem; display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; }
+.card__go { font-size: 0.82rem; font-weight: 600; color: var(--coffee); }
+@media (min-width: 640px) {
+  .card__body { padding: 1rem 1.15rem 1.2rem; gap: 0.35rem; }
+  .card__name { font-size: 1.1rem; }
+  .card__desc { font-size: 0.9rem; }
 }
+.section--dark .card { background: rgba(245, 239, 229, 0.07); box-shadow: none; border: 1px solid rgba(245, 239, 229, 0.12); }
+.section--dark .card:hover { background: rgba(245, 239, 229, 0.12); }
+.section--dark .card__name { color: var(--cream); }
+.section--dark .card__desc { color: color-mix(in srgb, var(--cream) 72%, transparent); }
+.section--dark .card__cat { color: var(--oat); }
+.section--dark .card__go { color: var(--oat); }
 
-.menu-card {
-  text-align: left;
-  padding: var(--space-m) 1.25rem;
-  border: 1px solid var(--cream-dark);
-  border-radius: 1rem;
-  background: #FCF9F3;
-}
+/* ---------- ปุ่มตัวกรอง (ชิป) ---------- */
+.chips { display: flex; gap: 0.5rem; overflow-x: auto; scrollbar-width: none; scroll-snap-type: x proximity; padding: 0.2rem var(--gutter); margin-inline: calc(var(--gutter) * -1); }
+.chips::-webkit-scrollbar { display: none; }
+.chip { flex: none; scroll-snap-align: start; display: inline-flex; align-items: center; gap: 0.4rem; min-height: 44px; padding: 0.4rem 1.05rem; border-radius: 999px; border: 1.5px solid var(--line); background: var(--paper); color: var(--espresso); font-weight: 500; text-decoration: none; transition: background 0.2s, color 0.2s, border-color 0.2s; white-space: nowrap; }
+.chip:hover { border-color: var(--coffee); }
+.chip[aria-pressed="true"], .chip[aria-current="true"] { background: var(--coffee); border-color: var(--coffee); color: var(--cream); }
+.chip__n { font-size: 0.78rem; opacity: 0.7; font-variant-numeric: tabular-nums; }
+@media (min-width: 900px) { .chips { flex-wrap: wrap; overflow: visible; margin-inline: 0; padding-inline: 0; } }
 
-.menu-card h3 { margin: 0 0 var(--space-s); color: var(--brown); }
-.menu-card ul { list-style: none; margin: 0; padding: 0; }
+/* ---------- ช่องค้นหา ---------- */
+.search { position: relative; display: block; max-width: 30rem; }
+.search input { width: 100%; min-height: 52px; padding: 0.7rem 3rem 0.7rem 3rem; border-radius: 999px; border: 1.5px solid var(--line); background: var(--paper); outline-offset: 2px; }
+.search input::placeholder { color: color-mix(in srgb, var(--espresso) 55%, transparent); }
+.search input:focus { border-color: var(--coffee); }
+.search__icon { position: absolute; left: 1.05rem; top: 50%; transform: translateY(-50%); width: 20px; height: 20px; color: var(--coffee); pointer-events: none; }
+.search__clear { position: absolute; right: 0.4rem; top: 50%; transform: translateY(-50%); width: 44px; height: 44px; border: 0; background: transparent; border-radius: 999px; color: var(--coffee); font-size: 1.4rem; line-height: 1; }
+.search__clear[hidden] { display: none; }
 
-.menu-card li {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: var(--space-m);
-  padding: var(--space-s) 0;
-  border-top: 1px solid var(--cream-dark);
-}
+/* ---------- ตัวเลือกสินค้า ---------- */
+.opt { border: 0; padding: 0; margin: 0; min-width: 0; }
+.opt legend { font-weight: 600; margin-bottom: 0.55rem; padding: 0; }
+.opt__row { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.opt input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.opt label { display: inline-flex; align-items: center; gap: 0.45rem; min-height: 46px; padding: 0.35rem 1.1rem; border-radius: 999px; border: 1.5px solid var(--line); background: var(--paper); cursor: pointer; font-weight: 500; transition: background 0.2s, border-color 0.2s, color 0.2s; }
+.opt label:hover { border-color: var(--coffee); }
+.opt input:checked + label { background: var(--coffee); border-color: var(--coffee); color: var(--cream); }
+.opt input:focus-visible + label { outline: 3px solid var(--coffee); outline-offset: 3px; }
+.opt__delta { font-size: 0.8rem; opacity: 0.8; }
 
-.price { font-weight: 600; white-space: nowrap; }
-
-#gallery-list figure { margin: 0; }
-#gallery-list img { width: 100%; height: auto; border-radius: 1rem; }
-#gallery-list figcaption { margin-top: var(--space-s); font-size: 0.9rem; }
-
-/* QR Code */
-#qr-code { margin-top: var(--space-l); }
-#qr-code img {
-  width: 200px;
-  height: auto;
-  margin: 0 auto var(--space-s);
-  image-rendering: pixelated;   /* ให้ขอบจุดคมชัด */
-}
+/* ---------- กล่องภาพขยาย (Lightbox) ---------- */
+.lightbox { border: 0; padding: 0; background: transparent; max-width: 100vw; max-height: 100vh; width: 100%; height: 100%; margin: 0; }
+.lightbox::backdrop { background: rgba(26, 19, 14, 0.9); }
+.lightbox[open] { display: grid; place-items: center; }
+.lightbox__inner { position: relative; display: grid; gap: 0.75rem; justify-items: center; max-width: min(92vw, 980px); max-height: 92vh; }
+.lightbox__img { max-width: 100%; max-height: 78vh; width: auto; border-radius: var(--radius-m); background: var(--tint); }
+.lightbox__cap { color: var(--cream); text-align: center; font-size: 0.95rem; }
+.lightbox__btn { position: fixed; width: 52px; height: 52px; border-radius: 999px; border: 1px solid rgba(245, 239, 229, 0.4); background: rgba(26, 19, 14, 0.6); color: var(--cream); font-size: 1.5rem; display: grid; place-items: center; }
+.lightbox__btn:hover { background: rgba(245, 239, 229, 0.2); }
+.lightbox__close { top: 1rem; right: 1rem; }
+.lightbox__prev { left: 0.75rem; top: 50%; transform: translateY(-50%); }
+.lightbox__next { right: 0.75rem; top: 50%; transform: translateY(-50%); }
+.lightbox :focus-visible { outline-color: var(--cream); }

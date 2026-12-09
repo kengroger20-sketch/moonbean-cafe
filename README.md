@@ -1,43 +1,34 @@
-# MOONBEAN CAFE (เว็บตัวอย่าง)
+# MOONBEAN CAFE — เว็บไซต์ตัวอย่างร้านกาแฟ (v2)
 
-เว็บร้านกาแฟ 4 ภาษา (ไทย พม่า จีนตัวย่อ อังกฤษ) ใช้ HTML, CSS, JavaScript ล้วน
-**ข้อมูลร้านทั้งหมดเป็นข้อมูลสมมติ**
+เว็บ HTML/CSS/JavaScript ล้วน ไม่ต้องติดตั้งอะไร เปิด `index.html` ด้วยการดับเบิลคลิกได้เลย · ภาษาไทยเป็นหลัก · ราคาเป็นบาท · ข้อมูลทั้งหมดเป็นข้อมูลสมมติ
 
-## เปิดดูในเครื่อง
-ดับเบิลคลิก `index.html`
+## โครงสร้าง
+```
+index.html menu.html item.html about.html gallery.html contact.html   หน้าเว็บ
+data/    ข้อมูล (แก้ที่นี่ ไม่ต้องแตะโค้ด)
+  menu.js        เมนู 24 รายการ ราคา ตัวเลือก
+  categories.js  หมวดหมู่   shop.js ข้อมูลร้าน/เวลาเปิด   gallery.js รายการแกลเลอรี
+  popularity.js  ยอดขายจริง (ว่างไว้)   credits.js เครดิตภาพ   photos.js รายชื่อภาพจริง (สร้างอัตโนมัติ)
+  lang/th.js     ข้อความหน้าเว็บ
+assets/images/   ภาพ (menu/ gallery/ hero ...)  ← แยกจากโค้ดและข้อมูล
+css/  js/        โค้ดหลัก     tools/  สคริปต์ช่วยงานและทดสอบ
+```
 
-## อยากแก้อะไร แก้ที่ไหน
-| ต้องการแก้ | ไฟล์ |
-|---|---|
-| ราคาและชื่อเมนู | `data/menu.js` |
-| เวลาเปิด โทร อีเมล | `data/shop.js` |
-| ข้อความและที่อยู่ | `data/lang/th.js` `my.js` `zh.js` `en.js` |
-| สี | `css/base.css` (ส่วน `:root`) |
-| รูปภาพ | `assets/images/` |
+## งานที่ทำบ่อย
+- **แก้ราคา/ชื่อ/คำอธิบาย:** `data/menu.js` (ราคาอยู่ที่เดียว หน้าอื่นอ่านจากที่นี่)
+- **เพิ่มเมนู:** คัดลอกบล็อกเมนูหนึ่งรายการ เปลี่ยน `id` (ตัวพิมพ์เล็ก ขีดกลาง) แล้ววางภาพชื่อเดียวกัน แล้วรัน `node tools/validate-data.js`
+- **เปลี่ยนภาพเป็นภาพจริง:** ดู `IMAGE-LIST.md` — ชื่อไฟล์ภาพ = `id` ของเมนู; วางไฟล์แล้วรัน `python3 tools/update-photos.py`
+- **ป้าย "ขายดี":** แสดงเฉพาะเมื่อมีข้อมูลใน `data/popularity.js` รูปแบบ `{ "latte": { overallRank: 1, categoryRank: 1, orders: 120 } }` (เมนูอันดับ 1 ของหมวด หรืออันดับ 1–3 ภาพรวม) ยังไม่มีข้อมูลจริงจึงใช้ป้าย "แนะนำ/ซิกเนเจอร์/เมนูใหม่" ที่ตั้งเองแทน — ต่อกับระบบสั่งซื้อในอนาคตโดยให้ระบบเขียนไฟล์นี้
+- **เพิ่มภาษา:** คัดลอก `data/lang/th.js` เป็นภาษาใหม่ แปลค่า เพิ่ม `{ en: "..." }` ในชื่อ/คำอธิบายของเมนู แล้วโหลดไฟล์ภาษาใน HTML และเปลี่ยน `LANG` ใน `js/core.js` (ฟังก์ชัน `L()` ถอยกลับเป็นไทยหากไม่มีคำแปล)
+- **ส่งมอบร้านจริง:** ตั้ง `demoNotice:false` ใน `shop.js`, ลบ `<meta name="robots" content="noindex">` ทุกหน้า, ใส่ `siteUrl`/`mapUrl`/ช่องทางโซเชียลจริง
 
-หลังแก้ ถ้ามี Node.js ให้ตรวจคำแปล: `node tools/check-translations.js`
+## ทดสอบ
+```
+python3 -m http.server 8123      # เทอร์มินัลหนึ่ง
+python3 tools/test-site.py       # อีกอัน (ต้องมี playwright)
+node tools/validate-data.js
+```
+ทดสอบหน้าทุกหน้า 4 ความกว้าง (ไม่มี overflow แนวนอน/ไม่มี error), หน้ารายละเอียดครบ 24 เมนู, ตัวกรอง/ค้นหา, คำนวณราคาตามตัวเลือก, การสลับภาพจริง, เมนูมือถือ, lightbox, QR
 
-## นำขึ้น GitHub Pages (แนะนำให้ทำบนคอมพิวเตอร์)
-1. สมัครบัญชีฟรีที่ github.com
-2. กด New repository ตั้งชื่อ `moonbean-cafe` เลือก **Public**
-3. กด "uploading an existing file"
-4. แตก zip แล้วลาก **ไฟล์และโฟลเดอร์ข้างใน** ไปวาง (`index.html` ต้องอยู่ชั้นนอกสุด) แล้วกด Commit changes
-5. ไปที่ Settings > Pages > Source: Deploy from a branch > `main` / `(root)` > Save
-6. รอสักครู่ จะได้ลิงก์ `https://ชื่อผู้ใช้.github.io/moonbean-cafe/`
-
-QR Code ในส่วน "ติดต่อ" จะสร้างเองจากลิงก์จริง และกดบันทึกภาพได้
-
-## ข้อจำกัดของ GitHub Pages
-GitHub ไม่อนุญาตให้ใช้เป็นโฮสต์ฟรีสำหรับดำเนินธุรกิจออนไลน์หรือร้านค้าออนไลน์
-ใช้ทำ Portfolio ได้เหมาะ แต่ก่อนส่งมอบเว็บให้ร้านจริง ควรอ่านเงื่อนไขหรือเลือกโฮสต์อื่น
-https://docs.github.com/pages/getting-started-with-github-pages/github-pages-limits
-
-## ก่อนใช้กับร้านจริง
-- ขออนุญาตก่อนใช้ชื่อ รูป และข้อมูลติดต่อของร้าน
-- ให้เจ้าของภาษาตรวจคำแปลพม่าและจีน
-- ทดสอบลิงก์ด้วยอินเทอร์เน็ตในพื้นที่จริง
-- ลบข้อความ "เว็บตัวอย่าง" (`footer.demo`, `page.title`)
-
-## ลิขสิทธิ์ของส่วนประกอบ
-- ฟอนต์: ดูไฟล์ LICENSE ใน `assets/fonts/`
-- `js/vendor/qrcode.js`: qrcode-generator โดย Kazuhiko Arase (MIT License)
+## ฟอนต์และไลเซนส์
+Cormorant Garamond และ Noto Sans Thai (SIL OFL) เก็บไว้ใน `assets/fonts/` พร้อมไลเซนส์ · qrcode-generator (MIT) · ภาพ placeholder วาดขึ้นเอง ไม่มีภาพของบุคคลอื่น

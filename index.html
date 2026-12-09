@@ -1,98 +1,60 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="th">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title data-i18n="page.title">MOONBEAN CAFE (เว็บตัวอย่าง)</title>
-  <link rel="stylesheet" href="css/base.css">
-  <link rel="stylesheet" href="css/layout.css">
-  <link rel="stylesheet" href="css/components.css">
-  <link rel="stylesheet" href="css/responsive.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MOONBEAN CAFE | กาแฟหอม ขนมอบใหม่ คาเฟ่ตัวอย่าง</title>
+<meta name="description" content="MOONBEAN CAFE คาเฟ่สมมติ เว็บไซต์ตัวอย่าง: กาแฟ นอนคอฟฟี่ เมนูซิกเนเจอร์ เบเกอรี ของหวาน และอาหารเบา ๆ ราคาเป็นบาท">
+<meta name="robots" content="noindex, nofollow"><!-- เว็บตัวอย่างข้อมูลสมมติ: ตอนส่งมอบร้านจริงให้ลบบรรทัดนี้ -->
+<meta name="theme-color" content="#F5EFE5">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MOONBEAN CAFE">
+<meta property="og:title" content="MOONBEAN CAFE | กาแฟหอม ขนมอบใหม่ คาเฟ่ตัวอย่าง">
+<meta property="og:description" content="MOONBEAN CAFE คาเฟ่สมมติ เว็บไซต์ตัวอย่าง: กาแฟ นอนคอฟฟี่ เมนูซิกเนเจอร์ เบเกอรี ของหวาน และอาหารเบา ๆ ราคาเป็นบาท">
+<meta property="og:image" content="assets/images/og-cover.png">
+<meta property="og:locale" content="th_TH">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/noto-sans-thai-thai-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/layout.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/pages.css">
+<link rel="preload" href="assets/images/hero.svg" as="image">
 </head>
-<body>
-
-  <!-- ส่วนหัว: โลโก้ เมนูนำทาง ปุ่มสลับภาษา -->
-  <header class="site-header">
-    <a class="logo" href="#home" lang="en">MOONBEAN CAFE</a>
-
-    <nav class="main-nav">
-      <a href="#about" data-i18n="nav.about">เกี่ยวกับเรา</a>
-      <a href="#menu" data-i18n="nav.menu">เมนู</a>
-      <a href="#gallery" data-i18n="nav.gallery">แกลเลอรี</a>
-      <a href="#hours" data-i18n="nav.hours">เวลาเปิด</a>
-      <a href="#location" data-i18n="nav.location">ที่ตั้ง</a>
-      <a href="#contact" data-i18n="nav.contact">ติดต่อ</a>
-    </nav>
-
-    <div class="lang-switcher">
-      <button type="button" data-lang="th" lang="th" aria-pressed="true">ไทย</button>
-      <button type="button" data-lang="my" lang="my">မြန်မာ</button>
-      <button type="button" data-lang="zh" lang="zh-CN">中文</button>
-      <button type="button" data-lang="en" lang="en">EN</button>
-    </div>
-  </header>
-
-  <main>
-    <section id="home" class="hero">
-      <div>
-        <h1 data-i18n="hero.title">กาแฟดี
-ในจังหวะที่ช้าลง</h1>
-        <p data-i18n="hero.subtitle">คั่วอย่างใส่ใจ ชงสดทุกแก้ว</p>
-        <a class="button" href="#menu" data-i18n="hero.cta">ดูเมนู</a>
-      </div>
-      <img src="assets/images/hero.svg" alt="" width="420" height="420">
-    </section>
-
-    <section id="about">
-      <h2 data-i18n="about.title">เกี่ยวกับเรา</h2>
-      <p data-i18n="about.text">MOONBEAN CAFE เป็นร้านกาแฟสมมติ สร้างขึ้นเพื่อเป็นตัวอย่างเว็บไซต์</p>
-    </section>
-
-    <section id="menu">
-      <h2 data-i18n="menu.title">เมนู</h2>
-      <!-- ขั้นที่ 5: JavaScript จะสร้างการ์ดเมนูใส่ตรงนี้ -->
-      <div id="menu-list"></div>
-    </section>
-
-    <section id="gallery">
-      <h2 data-i18n="gallery.title">แกลเลอรี</h2>
-      <!-- ขั้นที่ 5: JavaScript จะใส่ภาพตรงนี้ -->
-      <div id="gallery-list"></div>
-    </section>
-
-    <section id="hours">
-      <h2 data-i18n="hours.title">เวลาเปิดทำการ</h2>
-      <p><span data-i18n="hours.daily">เปิดทุกวัน</span> <span data-shop="hours"></span></p>
-    </section>
-
-    <section id="location">
-      <h2 data-i18n="location.title">ที่ตั้งร้าน</h2>
-      <address data-i18n="location.address">99 ถนนตัวอย่าง ท่าขี้เหล็ก (ที่อยู่สมมติ)</address>
-      <img src="assets/images/map.svg" alt="" width="600" height="300">
-    </section>
-
-    <section id="contact">
-      <h2 data-i18n="contact.title">ติดต่อเรา</h2>
-      <p><span data-i18n="contact.phone">โทร</span>: <span data-shop="phone"></span></p>
-      <p><span data-i18n="contact.email">อีเมล</span>: <a data-shop="email"></a></p>
-      <!-- JavaScript จะสร้าง QR Code ใส่ตรงนี้ -->
-      <div id="qr-code"></div>
-    </section>
-  </main>
-
-  <footer>
-    <p data-i18n="footer.demo">เว็บไซต์ตัวอย่าง ข้อมูลร้านทั้งหมดเป็นข้อมูลสมมติ</p>
-  </footer>
-
-  <!-- โหลดข้อความก่อน แล้วจึงโหลดตัวสลับภาษา -->
-  <script src="data/lang/th.js"></script>
-  <script src="data/lang/my.js"></script>
-  <script src="data/lang/zh.js"></script>
-  <script src="data/lang/en.js"></script>
-  <script src="data/shop.js"></script>
-  <script src="data/menu.js"></script>
-  <script src="js/vendor/qrcode.js"></script>
-  <script src="js/render.js"></script>
-  <script src="js/i18n.js"></script>
+<body data-page="home">
+<main id="main" tabindex="-1">
+<section class="hero"><div class="container hero__grid">
+<div class="hero__text"><p class="eyebrow" lang="en" data-i18n="hero.eyebrow">A Little Moment of Warmth</p>
+<h1 data-i18n="hero.title">กาแฟหอม ขนมอบใหม่
+และช่วงเวลาอุ่น ๆ ของวัน</h1>
+<p class="hero__sub" data-i18n="hero.subtitle">คาเฟ่ที่ใส่ใจตั้งแต่เมล็ดกาแฟจนถึงขนมในจาน แวะมานั่งพักสักแก้ว</p>
+<div class="hero__cta"><a class="btn" href="menu.html" data-i18n="hero.cta">ดูเมนูทั้งหมด</a><a class="btn btn--ghost" href="contact.html" data-i18n="hero.cta2">เวลาเปิด-ที่ตั้ง</a></div></div>
+<div class="hero__media"><div class="media media--4x3"><img src="assets/images/hero.svg" alt="ลาเต้อาร์ตและครัวซองต์บนโต๊ะไม้" width="1200" height="900" fetchpriority="high" onerror="this.onerror=null;this.src='assets/images/hero.svg'"><span class="media__tag" data-i18n="label.photo">ภาพประกอบตัวอย่าง</span></div></div></div></section>
+<section class="section section--tight"><div class="container"><div class="cat-tiles" id="home-cats"></div></div></section>
+<section class="section"><div class="container"><div class="section-head"><div class="section-head__text"><p class="eyebrow" lang="en">Recommended</p><h2 data-i18n="home.featured">เมนูแนะนำ</h2><p data-i18n="home.featured.sub">คัดมาให้ลองก่อน</p></div><a class="link-more" href="menu.html"><span data-i18n="home.allmenu">ดูเมนูทั้งหมด</span> →</a></div><div class="scroller" id="home-featured"></div></div></section>
+<section class="section section--dark"><div class="container"><div class="section-head"><div class="section-head__text"><p class="eyebrow" lang="en">Signature</p><h2 data-i18n="home.signature">เมนูซิกเนเจอร์</h2><p data-i18n="home.signature.sub">สูตรเฉพาะของ MOONBEAN</p></div><a class="link-more" href="menu.html?cat=signature"><span data-i18n="home.allmenu">ดูเมนูทั้งหมด</span> →</a></div><div class="scroller" id="home-signature"></div></div></section>
+<section class="section"><div class="container"><div class="section-head"><div class="section-head__text"><p class="eyebrow" lang="en">Bakery &amp; Dessert</p><h2 data-i18n="home.bakery">เบเกอรีและของหวาน</h2><p data-i18n="home.bakery.sub">อบใหม่ ไว้คู่กับกาแฟ</p></div><a class="link-more" href="menu.html?cat=bakery"><span data-i18n="home.allmenu">ดูเมนูทั้งหมด</span> →</a></div><div class="scroller" id="home-bakery"></div></div></section>
+<section class="section section--tint"><div class="container two-col"><div class="media media--4x5 about-teaser__img"><img src="assets/images/about-main.svg" alt="มุมนั่งริมหน้าต่างของร้าน" width="800" height="1000" loading="lazy"><span class="media__tag" data-i18n="label.photo">ภาพประกอบตัวอย่าง</span></div>
+<div class="about-teaser"><p class="eyebrow" lang="en">Our Story</p><h2 data-i18n="home.about">เรื่องราวของร้าน</h2><p data-i18n="about.p1"></p><p data-i18n="about.p2"></p><a class="btn btn--ghost" href="about.html" data-i18n="home.more">อ่านเพิ่มเติม</a></div></div></section>
+<section class="section"><div class="container"><div class="section-head"><div class="section-head__text"><p class="eyebrow" lang="en">Gallery</p><h2 data-i18n="home.gallery">บรรยากาศร้าน</h2></div><a class="link-more" href="gallery.html"><span data-i18n="home.moregallery">ดูแกลเลอรีทั้งหมด</span> →</a></div><div class="strip" id="home-gallery"></div><p class="muted" data-i18n="home.photo.note"></p></div></section>
+<section class="section section--tint"><div class="container two-col">
+<div><p class="eyebrow" lang="en">Opening Hours</p><h2 data-i18n="home.hours">เวลาเปิดทำการ</h2><div id="home-hours" class="hours-box"></div></div>
+<div><p class="eyebrow" lang="en">Visit</p><h2 data-i18n="home.location">ที่ตั้งร้าน</h2><address class="loc"><p id="home-address"></p></address>
+<img class="loc__map" src="assets/images/map.svg" width="800" height="500" alt="" loading="lazy"><p class="muted" data-i18n="location.map">แผนที่ตัวอย่าง</p><a class="btn" href="contact.html" data-i18n="hero.cta2">เวลาเปิด-ที่ตั้ง</a></div></div></section>
+</main>
+<noscript><p style="padding:1.5rem;text-align:center">กรุณาเปิด JavaScript เพื่อดูเมนูและข้อมูลร้าน</p></noscript>
+<script src="data/categories.js"></script>
+<script src="data/shop.js"></script>
+<script src="data/menu.js"></script>
+<script src="data/popularity.js"></script>
+<script src="data/credits.js"></script>
+<script src="data/gallery.js"></script>
+<script src="data/photos.js"></script>
+<script src="data/lang/th.js"></script>
+<script src="js/core.js"></script>
+<script src="js/order.js"></script>
+<script src="js/layout.js"></script>
+<script src="js/home.js"></script>
 </body>
 </html>

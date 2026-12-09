@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ติดต่อและที่ตั้ง | MOONBEAN CAFE</title>
+<meta name="description" content="เวลาเปิดทำการ ที่ตั้ง ช่องทางติดต่อ และ QR Code ของ MOONBEAN CAFE (ข้อมูลสมมติ)">
+<meta name="robots" content="noindex, nofollow"><!-- เว็บตัวอย่างข้อมูลสมมติ: ตอนส่งมอบร้านจริงให้ลบบรรทัดนี้ -->
+<meta name="theme-color" content="#F5EFE5">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MOONBEAN CAFE">
+<meta property="og:title" content="ติดต่อและที่ตั้ง | MOONBEAN CAFE">
+<meta property="og:description" content="เวลาเปิดทำการ ที่ตั้ง ช่องทางติดต่อ และ QR Code ของ MOONBEAN CAFE (ข้อมูลสมมติ)">
+<meta property="og:image" content="assets/images/og-cover.png">
+<meta property="og:locale" content="th_TH">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/noto-sans-thai-thai-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/layout.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/pages.css">
+</head>
+<body data-page="contact">
+<main id="main" tabindex="-1">
+<section class="page-head"><div class="container"><p class="eyebrow" lang="en">Contact &amp; Location</p><h1 data-i18n="contact.title">ติดต่อและที่ตั้ง</h1><p data-i18n="contact.sub"></p></div></section>
+<section class="section section--flush"><div class="container contact-grid">
+<div class="panel"><h2 data-i18n="hours.title">เวลาเปิดทำการ</h2><div id="c-hours" class="hours-box"></div><p class="muted" data-i18n="contact.hours.note"></p></div>
+<div class="panel"><h2 data-i18n="location.title">ที่ตั้งร้าน</h2><address class="loc"><p id="c-address"></p></address>
+<img class="loc__map" src="assets/images/map.svg" width="800" height="500" alt="" loading="lazy"><p class="muted" data-i18n="location.map"></p><a class="btn btn--ghost btn--small" id="c-map" hidden target="_blank" rel="noopener" data-i18n="contact.openmap"></a></div>
+<div class="panel"><h2 data-i18n="nav.contact">ติดต่อ</h2><ul class="contact-list"><li><span data-i18n="contact.phone"></span><a id="c-phone"></a></li><li><span data-i18n="contact.email"></span><a id="c-email"></a></li></ul>
+<div id="c-social-wrap"><h3 data-i18n="contact.social"></h3><ul class="contact-list" id="c-social"></ul></div></div>
+<div class="panel"><h2 data-i18n="contact.order">ข้อความสั่งซื้อ</h2><p class="muted" data-i18n="contact.order.sub"></p><label class="sr-only" for="order-text" data-i18n="contact.order"></label><textarea id="order-text" rows="5" readonly></textarea><button class="btn btn--block" id="order-copy" type="button" data-i18n="contact.order.copy">คัดลอกข้อความ</button></div>
+<div class="panel panel--qr"><h2 data-i18n="contact.qr">สแกนเพื่อเปิดเว็บไซต์</h2><div class="qr" id="qr"></div><p class="muted qr__url" id="qr-url"></p><a class="btn btn--ghost btn--small" id="qr-save" hidden download="moonbean-qr.svg" data-i18n="contact.qr.save"></a></div>
+</div></section>
+</main>
+<noscript><p style="padding:1.5rem;text-align:center">กรุณาเปิด JavaScript เพื่อดูเมนูและข้อมูลร้าน</p></noscript>
+<script src="data/categories.js"></script>
+<script src="data/shop.js"></script>
+<script src="data/menu.js"></script>
+<script src="data/popularity.js"></script>
+<script src="data/credits.js"></script>
+<script src="data/gallery.js"></script>
+<script src="data/photos.js"></script>
+<script src="data/lang/th.js"></script>
+<script src="js/core.js"></script>
+<script src="js/order.js"></script>
+<script src="js/layout.js"></script>
+<script src="js/vendor/qrcode.js"></script>
+<script src="js/contact.js"></script>
+</body>
+</html>
