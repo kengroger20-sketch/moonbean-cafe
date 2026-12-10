@@ -41,6 +41,20 @@
   window.isPlaceholder = function (base) { return !photoInfo(base).real; };
   window.sampleTag = function (base) { return isPlaceholder(base) ? '<span class="media__tag">' + esc(t("label.photo")) + "</span>" : ""; };
 
+  /* รูปที่ฝังใน HTML (hero, about-main): ถ้าลงทะเบียนภาพจริงใน data/photos.js ให้สลับเป็นภาพจริงและซ่อนป้าย "ภาพประกอบตัวอย่าง" */
+  function swapStatic() {
+    var list = document.querySelectorAll("img[data-swap]");
+    for (var k = 0; k < list.length; k++) {
+      (function (el) {
+        var i = photoInfo(el.getAttribute("data-swap")); if (!i.real) return;
+        var tag = el.parentNode.querySelector(".media__tag"), fb = el.getAttribute("src");
+        el.onerror = function () { el.onerror = null; el.src = fb; if (tag) tag.hidden = false; };
+        el.src = i.src; if (tag) tag.hidden = true;
+      })(list[k]);
+    }
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", swapStatic); else swapStatic();
+
   /* ---------- ป้ายกำกับ ----------
      "ขายดี" มาจาก data/popularity.js เท่านั้น (ข้อมูลยอดสั่งจริง) ไม่เขียนมือ
      ถ้ายังไม่มีข้อมูล ใช้ป้ายที่ตั้งเองในเมนู: ซิกเนเจอร์ / เมนูใหม่ / แนะนำ */

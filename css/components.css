@@ -109,3 +109,4 @@
 .lightbox__prev { left: 0.75rem; top: 50%; transform: translateY(-50%); }
 .lightbox__next { right: 0.75rem; top: 50%; transform: translateY(-50%); }
 .lightbox :focus-visible { outline-color: var(--cream); }
+.media__tag[hidden] { display: none; }

@@ -41,7 +41,7 @@ with sync_playwright() as p:
     os.system("python3 tools/update-photos.py >/dev/null")
     pg = b.new_page(); pg.goto(BASE + "item.html?id=latte"); pg.wait_for_timeout(300)
     check(".webp" in pg.get_attribute(".detail img", "src"), "real photo used"); check(pg.locator(".media__tag").count() == 0, "sample tag removed with real photo")
-    pg.goto(BASE + "menu.html"); check(".svg" in pg.get_attribute('a[href="item.html?id=americano"] img', "src"), "others stay placeholder")
+    pg.goto(BASE + "menu.html"); check(".webp" not in pg.get_attribute('a[href="item.html?id=americano"] img', "src"), "others keep their own photo")
     os.remove("assets/images/menu/latte.webp"); os.system("python3 tools/update-photos.py >/dev/null")
     # คีย์บอร์ดเมนูมือถือ + lightbox
     pg = b.new_page(viewport={"width": 390, "height": 800}); pg.goto(BASE + "index.html")

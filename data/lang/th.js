@@ -3,7 +3,7 @@
 window.LANGS = window.LANGS || {};
 window.LANGS.th = {
   "site.skip": "ข้ามไปยังเนื้อหา",
-  "site.demo": "เว็บไซต์ตัวอย่าง ข้อมูลและภาพประกอบทั้งหมดเป็นข้อมูลสมมติ",
+  "site.demo": "เว็บไซต์ตัวอย่าง ข้อมูลเป็นข้อมูลสมมติ ภาพจาก Pexels",
   "nav.home": "หน้าแรก", "nav.menu": "เมนู", "nav.about": "เกี่ยวกับเรา", "nav.gallery": "แกลเลอรี", "nav.contact": "ติดต่อ",
   "nav.open": "เปิดเมนูนำทาง", "nav.close": "ปิดเมนูนำทาง", "nav.main": "เมนูนำทางหลัก",
   "hero.eyebrow": "A Little Moment of Warmth",
@@ -47,8 +47,8 @@ window.LANGS.th = {
   "footer.explore": "สำรวจ", "footer.visit": "แวะมาหาเรา", "footer.rights": "ข้อมูลตัวอย่าง ไม่ใช่ร้านจริง",
   "footer.credits": "เครดิตภาพ",
   "order.hello": "สวัสดี ขอสั่งเมนูนี้ค่ะ/ครับ", "order.total": "รวม", "order.thanks": "ขอบคุณค่ะ/ครับ",
-  "home.photo.note": "ภาพประกอบตัวอย่าง จะเปลี่ยนเป็นภาพถ่ายจริงของร้าน",
-  "menu.demo.note": "ภาพเมนูในหน้านี้เป็นภาพประกอบตัวอย่าง",
+  "home.photo.note": "ภาพสต็อกจาก Pexels ประกอบตัวอย่าง จะเปลี่ยนเป็นภาพถ่ายจริงของร้าน",
+  "menu.demo.note": "ภาพเมนูเป็นภาพสต็อกจาก Pexels ประกอบตัวอย่าง ไม่ใช่สินค้าจริงของร้าน",
   "contact.hours.note": "เวลาเปิดทำการเป็นข้อมูลตัวอย่าง",
   "contact.openmap": "เปิดแผนที่", "detail.share": "คัดลอกข้อความสั่งซื้อ", "detail.go.contact": "ไปหน้าติดต่อร้าน"
 };
